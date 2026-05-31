@@ -4,8 +4,8 @@
 
 #define mapWidth 24
 #define mapHeight 24
-#define screenWidth 640
-#define screenHeight 480
+#define screenWidth 1920
+#define screenHeight 1080
 
 struct Vec2 {
     float x, y;
@@ -139,6 +139,14 @@ int main() {
 
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
+
+        SDL_SetRenderDrawColor(renderer, 135, 206, 235, 255);
+        SDL_Rect skyRect = { 0, 0, screenWidth, screenHeight/2 };
+        SDL_RenderFillRect(renderer, &skyRect);
+
+        SDL_SetRenderDrawColor(renderer, 34, 139, 34, 255);
+        SDL_Rect groundRect = { 0, screenHeight / 2, screenWidth, screenHeight / 2 };
+        SDL_RenderFillRect(renderer, &groundRect);
 
         for (int i = 0; i < screenWidth; i++)
         {
